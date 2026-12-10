@@ -1,0 +1,9 @@
+{
+  "engine": "kokoro",
+  "voice": null,
+  "candidates": ["af_heart", "am_michael"],
+  "lang_code": "a",
+  "speed": 1.0,
+  "sample_rate": 24000,
+  "notes": "voice stays null until Mark picks one from the side-by-side samples on the first render. Then set it here and never change it without his say."
+}

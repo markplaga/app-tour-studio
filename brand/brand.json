@@ -1,0 +1,32 @@
+{
+  "channel": "Mark's Workshop",
+  "handle": null,
+  "hashtag": null,
+  "colors": {
+    "paper": "#f7f4ee",
+    "ink": "#1f1d1a",
+    "muted": "#6b665d",
+    "line": "#d9d3c7",
+    "accent": "#b8452a"
+  },
+  "type": {
+    "family": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "title_px": 72,
+    "label_px": 44,
+    "caption_px": 48,
+    "vertical_caption_px": 64
+  },
+  "rules": [
+    "Clean and flat: one sans-serif family, one accent color, no gradients, no drop shadows.",
+    "No intro sting until the channel is established; never before the cold open.",
+    "Feature labels: up to 4 words, pop on for 1.5-2.5 s.",
+    "Callout zoom: 1.6-2.2x on the exact control, eased, 0.6 s in and out.",
+    "Captions on every video; vertical cuts keep text out of the bottom 20% and the right 12%.",
+    "End card: 15-20 s with room for two end-screen elements."
+  ],
+  "sizes": {
+    "landscape": [1920, 1080],
+    "vertical": [1080, 1920],
+    "thumbnail": [1280, 720]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "example-flipbook",
+  "url": "http://localhost:8765/index.html",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "routes": [
+    {
+      "pattern": "**/jspdf.umd.min.js",
+      "file": "../node_modules/jspdf/dist/jspdf.umd.min.js"
+    }
+  ],
+  "lead_in_ms": 600,
+  "tail_ms": 800,
+  "events": [
+    {
+      "type": "upload",
+      "selector": "#file",
+      "zone": "text=Choose a file",
+      "file": "assets/sample-cake.gif",
+      "settle_ms": 1800
+    },
+    {
+      "type": "mark",
+      "name": "zoom-stat-chips",
+      "selector": "text=frame slips",
+      "kind": "zoom",
+      "hold_ms": 1800
+    },
+    {
+      "type": "click",
+      "selector": "#playBtn"
+    },
+    {
+      "type": "drag",
+      "selector": "#playFps",
+      "to_fraction": 0.3,
+      "ms": 600
+    },
+    {
+      "type": "wait",
+      "ms": 1200
+    },
+    {
+      "type": "drag",
+      "selector": "#playFps",
+      "to_fraction": 0.6,
+      "ms": 600
+    },
+    {
+      "type": "mark",
+      "name": "zoom-flip-preview",
+      "selector": "#playBtn",
+      "kind": "zoom",
+      "hold_ms": 1500
+    },
+    {
+      "type": "click",
+      "selector": "text=Picture left"
+    },
+    {
+      "type": "label",
+      "text": "PICTURE LEFT OR RIGHT",
+      "hold_ms": 1200
+    },
+    {
+      "type": "type",
+      "selector": "#title",
+      "text": "Happy Birthday",
+      "delay": 70
+    },
+    {
+      "type": "label",
+      "text": "TITLE COVER",
+      "hold_ms": 1200
+    },
+    {
+      "type": "scroll",
+      "selector": "text=Print sheets",
+      "block": "start",
+      "ms": 1200
+    },
+    {
+      "type": "mark",
+      "name": "zoom-print-sheet",
+      "selector": "text=Print sheets",
+      "kind": "zoom",
+      "hold_ms": 1800
+    }
+  ],
+  "zoom": 1.5
+}

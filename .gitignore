@@ -1,0 +1,12 @@
+footage/
+out/
+renders/
+*.mp4
+*.webm
+*.wav
+node_modules/
+__pycache__/
+.hyperframes/
+.DS_Store
+package.json
+package-lock.json
