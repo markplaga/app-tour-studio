@@ -1,9 +1,12 @@
 {
   "engine": "kokoro",
-  "voice": null,
-  "candidates": ["af_heart", "am_michael"],
+  "voice": "af_heart",
+  "candidates": [
+    "af_heart",
+    "am_michael"
+  ],
   "lang_code": "a",
-  "speed": 1.0,
+  "speed": 0.94,
   "sample_rate": 24000,
-  "notes": "voice stays null until Mark picks one from the side-by-side samples on the first render. Then set it here and never change it without his say."
+  "notes": "Chosen by Mark on 2026-12-10 for Mark's Workshop. Keep it for every tour unless Mark says otherwise. Speed 0.94 reads about 200 words a minute."
 }

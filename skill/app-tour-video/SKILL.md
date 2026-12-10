@@ -19,7 +19,7 @@ Modes:
 - Anything meant to be pasted into another tool (image prompts, Suno prompts) goes in a code box.
 - Never invent the app's origin story. The "why" comes from Mark's words.
 - All footage is real capture of the real app or real objects Mark films. No stock footage, no AI-generated people.
-- The narrator speaks of Mark in the third person. Channel voice is fixed once chosen (`voice/voice.json`); until then render `af_heart` and `am_michael` samples side by side and let Mark pick.
+- The narrator speaks of Mark in the third person. Channel voice: `af_heart` at speed 0.94 (chosen by Mark, `voice/voice.json`). Don't change it without his say.
 
 ## The engagement rules (every script must pass these)
 
