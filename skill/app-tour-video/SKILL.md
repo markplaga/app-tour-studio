@@ -98,11 +98,12 @@ Kokoro `af_heart` at speed 0.94, one WAV per scene, plus word timings (`tts.py`)
   - On-screen text at least 28 px; captions held at least ~1.6 s (merge short phrases).
   - Cut montages on the words that name each example, not on an even beat.
 - Clean and flat: Inter, one accent color, no gradients or shadows.
-- `npx hyperframes check --json` (parse its output with `strict=False`: it contains control characters), fix every error, then `snapshot --at <times>` contact sheets across all scenes and look at them before rendering.
+- Captions on the landscape tour too (many viewers watch muted). A music bed, when Mark supplies one, ducked under speech.
+- `npx hyperframes check --json` (parse its output with `strict=False`: it contains control characters), fix every error, then `snapshot --at <times>` contact sheets across all scenes and look at them before rendering. Check them against engagement rule 6: any stretch over 8 s without visible change gets a zoom, cut or label.
 
 ## Step 7 - Vertical cuts
 
-Separate 1080x1920 project (`build_short.py`): hook text at the top doubles as captions, footage band in the middle, nothing important in the bottom 20% or right edge. Pick each beat's source segment after the app has finished loading. Confirm Short A's last frame matches its first.
+Separate 1080x1920 project (`build_short.py`): big hook text on screen from the first second, at the top, doubling as captions; footage band in the middle, nothing important in the bottom 20% or right edge. Pick each beat's source segment after the app has finished loading. Confirm Short A's last frame matches its first.
 
 ## Step 8 - Thumbnails
 
@@ -118,20 +119,21 @@ Two 1280x720 versions for YouTube's thumbnail test, built from real material (th
 ## Step 10 - Publish kit (Claude doc "<App> Tour - Publish kit")
 
 - First section: "Before you upload", the checklist of what only Mark can do (film clips, merge the PR, settings changes, his own words for the pinned comment, optional music).
-- Three titles, under 60 characters, curiosity plus a clear outcome.
+- Three titles, under 60 characters, curiosity plus a clear outcome ("This GIF became a real flipbook (free tool)").
 - Description (code box): first two lines = hook + app link; then chapters (first at 0:00, each at least 10 s), the Show and tell and Suggest a change links, and: "Narrated with an AI voice. Apps designed by Mark and built with Claude."
 - Pinned comment (code box): Mark's own answer to the comment question (left as a bracket for him to fill) + the three links.
 - Upload settings: AI use / altered content = Yes; playlist "App Tours"; end screen; both thumbnails into the thumbnail test; captions; each Short linked to the full tour.
-- Instagram Reel caption (code box), cover frame; link in bio = The Workshop page.
-- Posting plan and **Mark's first-hour checklist:** reply to every comment, heart the good ones, answer questions with the timestamp that shows the answer.
+- Instagram Reel caption (code box, hook in the first line, 3-5 specific hashtags + the channel hashtag), cover frame; link in bio = The Workshop page.
+- Posting plan: tour on day one; Short A same day or next; Short B later in the week.
+- **Mark's first-hour checklist:** reply to every comment, heart the good ones, answer questions with the timestamp that shows the answer.
 - The app's public address can't be checked from here (github.io and the Pages API are blocked): say so and ask Mark to confirm it opens.
 
 ## Step 11 - Suggestion kit in the app's repo (first tour per app)
 
-1. Attach the app repo with push access. On a branch: `bash kit/install.sh <app-dir> markplaga/<repo>` (issue forms, CONTRIBUTING.md, `workshop-menu.js`, README section), then add the `<script src="workshop-menu.js" data-repo="markplaga/<repo>">` line before `</body>`.
+1. Attach the app repo with push access. On a branch: `bash kit/install.sh <app-dir> markplaga/<repo>` (suggestion form labelled `suggestion` with what to change / how you'd use it / optional screenshot, bug form, CONTRIBUTING.md on how approval and credit work, `workshop-menu.js` with Suggest a change / Show what I made / Watch the tour behind a one-screen explainer about free GitHub accounts, and the README section with an "Ideas from the community" list), then add the `<script src="workshop-menu.js" data-repo="markplaga/<repo>">` line before `</body>`.
 2. If the app has a service worker with a precache list, add `workshop-menu.js` to it and bump the version with the app's own release tool (e.g. `tools/bump-version.sh`), so installed copies update and the menu works offline.
 3. Test it served locally: no console errors, service worker installs with the new file cached, menu opens and links to the right forms.
-4. Push the branch and open the PR with the REST API: `gh api repos/markplaga/<repo>/pulls -f title=... -f head=<branch> -f base=main -F body=@file` (`gh pr create` fails: GraphQL is blocked). Create labels with `gh api repos/markplaga/<repo>/labels` (an existing label returns 422; that's fine).
+4. Push the branch and open the PR with the REST API: `gh api repos/markplaga/<repo>/pulls -f title=... -f head=<branch> -f base=main -F body=@file` (`gh pr create` fails: GraphQL is blocked). Create the labels (`suggestion`, `approved`, `building`, `shipped`, `not-now`, `bug`) with `gh api repos/markplaga/<repo>/labels` (an existing label returns 422; that's fine).
 5. Repository settings can't be changed through this proxy: give Mark the link to turn on Discussions (repo settings > Features > Discussions) and to check Pages.
 6. Mark merges. After upload, offer to add the video link (`data-tour`) to the app, README and The Workshop page, and to log the tour in `tours.md`.
 
