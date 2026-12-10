@@ -38,7 +38,7 @@ Modes:
 
 ## Step 0 - Load the studio and set up the workspace
 
-1. Attach `markplaga/app-tour-studio` (add_repo, push access) and clone it. Layout: `brand/`, `tools/cue_runner.py`, `voice/voice.json`, `kit/` (suggestion kit + installer), `tours/<app>/` (each past tour's build scripts), `tours.md`, `learnings.md`. Read `learnings.md` and `tours.md` before writing anything.
+1. Attach `markplaga/app-tour-studio` and clone it (it's public: read access is enough; push access only for Mark saving back to it). Layout: `brand/`, `tools/cue_runner.py`, `voice/voice.json`, `kit/` (suggestion kit + installer), `tours/<app>/` (each past tour's build scripts), `tours.md`, `learnings.md`. Read `learnings.md` and `tours.md` before writing anything.
 2. Start the new tour by copying `tours/flipbook-maker/` (build.py, build_short.py, make_flip.py, tts.py, render_all.sh) and adapting it, rather than writing the pipeline again.
 3. If the `hyperframes`, `hyperframes-cli` or `media-use` skills are listed, load them before writing compositions.
 4. **Network.** This workspace usually blocks github.io, cdnjs, jsdelivr and download.pytorch.org; package registries and GitHub work.
@@ -130,16 +130,17 @@ Two 1280x720 versions for YouTube's thumbnail test, built from real material (th
 
 ## Step 11 - Suggestion kit in the app's repo (first tour per app)
 
-1. Attach the app repo with push access. On a branch: `bash kit/install.sh <app-dir> markplaga/<repo>` (suggestion form labelled `suggestion` with what to change / how you'd use it / optional screenshot, bug form, CONTRIBUTING.md on how approval and credit work, `workshop-menu.js` with Suggest a change / Show what I made / Watch the tour behind a one-screen explainer about free GitHub accounts, and the README section with an "Ideas from the community" list), then add the `<script src="workshop-menu.js" data-repo="markplaga/<repo>">` line before `</body>`.
-2. If the app has a service worker with a precache list, add `workshop-menu.js` to it and bump the version with the app's own release tool (e.g. `tools/bump-version.sh`), so installed copies update and the menu works offline.
-3. Test it served locally: no console errors, service worker installs with the new file cached, menu opens and links to the right forms.
-4. Push the branch and open the PR with the REST API: `gh api repos/markplaga/<repo>/pulls -f title=... -f head=<branch> -f base=main -F body=@file` (`gh pr create` fails: GraphQL is blocked). Create the labels (`suggestion`, `approved`, `building`, `shipped`, `not-now`, `bug`) with `gh api repos/markplaga/<repo>/labels` (an existing label returns 422; that's fine).
-5. Repository settings can't be changed through this proxy: give Mark the link to turn on Discussions (repo settings > Features > Discussions) and to check Pages.
-6. Mark merges. After upload, offer to add the video link (`data-tour`) to the app, README and The Workshop page, and to log the tour in `tours.md`.
+1. **Access.** Mark works on his repos directly. Anyone else (a helper making the video for Mark) has no push access and needs none: fork `markplaga/<repo>` to their own GitHub account (`gh api -X POST repos/markplaga/<repo>/forks`), attach the fork with push access, and do the steps below there.
+2. Attach the app repo (or the fork) with push access. On a branch: `bash kit/install.sh <app-dir> markplaga/<repo>` (suggestion form labelled `suggestion` with what to change / how you'd use it / optional screenshot, bug form, CONTRIBUTING.md on how approval and credit work, `workshop-menu.js` with Suggest a change / Show what I made / Watch the tour behind a one-screen explainer about free GitHub accounts, and the README section with an "Ideas from the community" list), then add the `<script src="workshop-menu.js" data-repo="markplaga/<repo>">` line before `</body>`.
+3. If the app has a service worker with a precache list, add `workshop-menu.js` to it and bump the version with the app's own release tool (e.g. `tools/bump-version.sh`), so installed copies update and the menu works offline.
+4. Test it served locally: no console errors, service worker installs with the new file cached, menu opens and links to the right forms.
+5. Push the branch and open the PR with the REST API: `gh api repos/markplaga/<repo>/pulls -f title=... -f head=<branch> -f base=main -F body=@file`; from a fork, `head=<helper-user>:<branch>` (`gh pr create` fails: GraphQL is blocked). Mark (owner only) creates the labels (`suggestion`, `approved`, `building`, `shipped`, `not-now`, `bug`) with `gh api repos/markplaga/<repo>/labels` (an existing label returns 422; that's fine).
+6. Repository settings can't be changed through this proxy: give Mark the link to turn on Discussions (repo settings > Features > Discussions) and to check Pages.
+7. Mark merges. After upload, offer to add the video link (`data-tour`) to the app, README and The Workshop page, and to log the tour in `tours.md`.
 
 ## Hand-off
 
-Send the tour, Shorts, thumbnails and captions with SendUserFile, plus links to the script and publish-kit docs, and one line on what Mark still has to do. Offer to save the tour's build files and any new lessons to the studio (`tours/<app>/`, `learnings.md`), and push only on his yes.
+Send the tour, Shorts, thumbnails and captions with SendUserFile, plus links to the script and publish-kit docs, and one line on what Mark still has to do. Offer to save the tour's build files and any new lessons to the studio (`tours/<app>/`, `learnings.md`): Mark pushes on his yes; a helper opens a pull request from a fork of app-tour-studio instead. When a helper runs this for Mark, every "Mark's yes" comes relayed through the helper.
 
 ## Step 12 - Feedback sweep (only when Mark asks)
 
