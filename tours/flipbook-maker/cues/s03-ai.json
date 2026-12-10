@@ -1,0 +1,80 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s03-ai",
+ "events": [
+  {
+   "type": "click",
+   "selector": "button[data-tab=\"ai\"]",
+   "settle_ms": 900
+  },
+  {
+   "type": "scroll",
+   "dy": 350,
+   "ms": 1500
+  },
+  {
+   "type": "wait",
+   "ms": 1800
+  },
+  {
+   "type": "scroll",
+   "selector": "#pSubject",
+   "ms": 1200
+  },
+  {
+   "type": "type",
+   "selector": "#pSubject",
+   "text": "a birthday cake with three candles",
+   "delay": 45
+  },
+  {
+   "type": "type",
+   "selector": "#pAction",
+   "text": "the candles blow out one by one",
+   "delay": 45
+  },
+  {
+   "type": "select",
+   "selector": "#pStyle",
+   "value": "bold black ink line drawing",
+   "settle_ms": 900
+  },
+  {
+   "type": "mark",
+   "name": "zoom-prompt-fields",
+   "selector": "#pSubject",
+   "kind": "zoom",
+   "hold_ms": 1500
+  },
+  {
+   "type": "scroll",
+   "selector": "#tab-ai .copy",
+   "ms": 1400
+  },
+  {
+   "type": "mark",
+   "name": "zoom-prompt",
+   "selector": "#tab-ai .code",
+   "kind": "zoom",
+   "hold_ms": 2200
+  },
+  {
+   "type": "click",
+   "selector": "#tab-ai .copy",
+   "settle_ms": 1600
+  }
+ ]
+}

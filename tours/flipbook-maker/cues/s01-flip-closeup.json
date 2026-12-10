@@ -1,0 +1,44 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s01-flip-closeup",
+ "events": [
+  {
+   "type": "upload",
+   "selector": "#file",
+   "zone": "text=Choose a file",
+   "file": "../assets/birthday-cake.gif",
+   "settle_ms": 1500
+  },
+  {
+   "type": "click",
+   "selector": "#playBtn",
+   "settle_ms": 400
+  },
+  {
+   "type": "drag",
+   "selector": "#playFps",
+   "to_fraction": 0.45,
+   "ms": 400
+  },
+  {
+   "type": "mark",
+   "name": "crop-preview",
+   "selector": "#flipCanvas",
+   "kind": "crop",
+   "hold_ms": 9000
+  }
+ ]
+}

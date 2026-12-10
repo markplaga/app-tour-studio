@@ -1,0 +1,53 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s04-drop",
+ "events": [
+  {
+   "type": "wait",
+   "ms": 800
+  },
+  {
+   "type": "hover",
+   "selector": "text=Choose a file",
+   "ms": 700
+  },
+  {
+   "type": "upload",
+   "selector": "#file",
+   "zone": "text=Choose a file",
+   "file": "../assets/birthday-cake.gif",
+   "settle_ms": 2000
+  },
+  {
+   "type": "mark",
+   "name": "zoom-frame-strip",
+   "selector": "text=GIF \u00b7",
+   "kind": "zoom",
+   "hold_ms": 1800
+  },
+  {
+   "type": "mark",
+   "name": "zoom-stat-chips",
+   "selector": "text=frame slips",
+   "kind": "zoom",
+   "hold_ms": 3500
+  },
+  {
+   "type": "wait",
+   "ms": 2000
+  }
+ ]
+}

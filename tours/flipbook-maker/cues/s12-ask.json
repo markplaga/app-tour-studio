@@ -1,0 +1,62 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s12-ask",
+ "events": [
+  {
+   "type": "upload",
+   "selector": "#file",
+   "zone": "text=Choose a file",
+   "file": "../assets/birthday-cake.gif",
+   "settle_ms": 1200
+  },
+  {
+   "type": "wait",
+   "ms": 800
+  },
+  {
+   "type": "click",
+   "selector": "[data-workshop-menu] >> #pill",
+   "settle_ms": 1200
+  },
+  {
+   "type": "hover",
+   "selector": "[data-workshop-menu] >> [data-act=\"show\"]",
+   "ms": 1500
+  },
+  {
+   "type": "click",
+   "selector": "[data-workshop-menu] >> [data-act=\"show\"]",
+   "settle_ms": 2500
+  },
+  {
+   "type": "mark",
+   "name": "zoom-menu",
+   "selector": "[data-workshop-menu] >> #panel",
+   "kind": "zoom",
+   "hold_ms": 2500
+  },
+  {
+   "type": "click",
+   "selector": "[data-workshop-menu] >> [data-act=\"menu\"]",
+   "settle_ms": 800
+  },
+  {
+   "type": "hover",
+   "selector": "[data-workshop-menu] >> [data-act=\"suggest\"]",
+   "ms": 2500
+  }
+ ]
+}

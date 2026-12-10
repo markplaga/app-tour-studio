@@ -1,0 +1,83 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s08-print",
+ "events": [
+  {
+   "type": "upload",
+   "selector": "#file",
+   "zone": "text=Choose a file",
+   "file": "../assets/birthday-cake.gif",
+   "settle_ms": 1500
+  },
+  {
+   "type": "hover",
+   "selector": "#pdfBtn",
+   "ms": 600
+  },
+  {
+   "type": "click",
+   "selector": "#pdfBtn",
+   "settle_ms": 1500
+  },
+  {
+   "type": "mark",
+   "name": "zoom-print-100",
+   "selector": "text=Print at 100%",
+   "kind": "zoom",
+   "hold_ms": 2000
+  },
+  {
+   "type": "click",
+   "selector": "button[data-tab=\"build\"]",
+   "settle_ms": 1200
+  },
+  {
+   "type": "scroll",
+   "dy": 500,
+   "ms": 2000
+  },
+  {
+   "type": "wait",
+   "ms": 1500
+  },
+  {
+   "type": "scroll",
+   "dy": 500,
+   "ms": 2000
+  },
+  {
+   "type": "wait",
+   "ms": 1200
+  },
+  {
+   "type": "click",
+   "selector": "button[data-tab=\"make\"]",
+   "settle_ms": 900
+  },
+  {
+   "type": "click",
+   "selector": "#silMode",
+   "settle_ms": 1200
+  },
+  {
+   "type": "mark",
+   "name": "zoom-silhouette",
+   "selector": "#silBtn",
+   "kind": "zoom",
+   "hold_ms": 2200
+  }
+ ]
+}

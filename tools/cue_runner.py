@@ -24,7 +24,7 @@ Cue file:
     {"type": "wait", "ms": 500},
     {"type": "upload", "selector": "input[type=file]", "file": "assets/cake.gif"},
     {"type": "click", "selector": "text=Picture left"},
-    {"type": "type", "selector": "#title", "text": "Happy Birthday", "delay": 70},
+    {"type": "type", "selector": "#title", "text": "Happy Birthday", "delay": 70},   # clears the field first; "clear": false to append
     {"type": "fill", "selector": "#start", "text": "1.5"},
     {"type": "select", "selector": "#slipSize", "value": "pocket"},
     {"type": "hover", "selector": "text=Download PDF"},
@@ -154,6 +154,11 @@ class Runner:
 
     async def ev_type(self, ev):
         await self.ev_click({'selector': ev['selector'], 'settle_ms': 150})
+        if ev.get('clear', True):  # replace what's there, like a person selecting it first
+            await self.page.locator(ev['selector']).first.select_text()
+            await self.page.wait_for_timeout(250)
+            await self.page.keyboard.press('Backspace')
+            await self.page.wait_for_timeout(200)
         await self.page.keyboard.type(ev['text'], delay=ev.get('delay', 70))
         await self.page.wait_for_timeout(ev.get('settle_ms', 400))
 
@@ -275,12 +280,14 @@ async def main():
             await ctx.route(r['pattern'], file_handler(str(f), r.get('content_type', 'application/javascript')))
         errors = []
         page = await ctx.new_page()
+        rec_t0 = time.monotonic()  # recording starts when the page is created
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
         runner = Runner(page, base, not args.no_cursor, zoom)
         await page.goto(cue['url'], wait_until=cue.get('wait_until', 'load'))
         runner.t0 = time.monotonic()  # marks are measured from here
+        lead_s = runner.t0 - rec_t0
         await runner.cursor('move', runner.x, runner.y)
         await page.wait_for_timeout(cue.get('lead_in_ms', 600))
         await runner.run(cue.get('events', []))
@@ -305,9 +312,9 @@ async def main():
         dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(dest)],
                                    capture_output=True, text=True).stdout.strip() or 0)
         marks['duration_s'] = round(dur, 3)
-        marks['lead_trim_s'] = round(max(0.0, dur - active_s), 3)
+        marks['lead_trim_s'] = round(lead_s, 3)
     except Exception:
-        pass
+        marks['lead_trim_s'] = round(lead_s, 3)
     (out / f'{name}.marks.json').write_text(json.dumps(marks, indent=1))
     print(f'wrote {dest} and {name}.marks.json ({len(runner.marks)} marks)')
     if errors:

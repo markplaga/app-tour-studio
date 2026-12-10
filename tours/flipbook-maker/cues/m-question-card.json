@@ -1,0 +1,37 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "m-question-card",
+ "events": [
+  {
+   "type": "upload",
+   "selector": "#file",
+   "file": "../assets/question-card.gif",
+   "settle_ms": 1500
+  },
+  {
+   "type": "click",
+   "selector": "#playBtn",
+   "settle_ms": 300
+  },
+  {
+   "type": "mark",
+   "name": "crop-preview",
+   "selector": "#flipCanvas",
+   "kind": "crop",
+   "hold_ms": 6000
+  }
+ ]
+}

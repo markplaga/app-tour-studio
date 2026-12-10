@@ -1,0 +1,54 @@
+{
+ "url": "http://localhost:8766/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "routes": [
+  {
+   "pattern": "**/jspdf.umd.min.js",
+   "file": "../../app-tour-studio/node_modules/jspdf/dist/jspdf.umd.min.js"
+  }
+ ],
+ "lead_in_ms": 500,
+ "tail_ms": 700,
+ "name": "s02-why",
+ "events": [
+  {
+   "type": "upload",
+   "selector": "#file",
+   "zone": "text=Choose a file",
+   "file": "../assets/birthday-cake.gif",
+   "settle_ms": 1800
+  },
+  {
+   "type": "scroll",
+   "selector": "text=Print sheets",
+   "block": "start",
+   "ms": 1600
+  },
+  {
+   "type": "wait",
+   "ms": 2500
+  },
+  {
+   "type": "scroll",
+   "dy": 700,
+   "ms": 1800
+  },
+  {
+   "type": "wait",
+   "ms": 2000
+  },
+  {
+   "type": "scroll",
+   "dy": 700,
+   "ms": 1800
+  },
+  {
+   "type": "wait",
+   "ms": 2000
+  }
+ ]
+}
