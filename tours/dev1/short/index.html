@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="lib/gsap.min.js"></script>
+<style>
+:root { --paper:#f7f4ee; --ink:#1f1d1a; --accent:#b8452a; --line:#d9d3c7; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--paper); font-family:Inter, Arial, sans-serif; color:var(--ink); }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.clip { position:absolute; }
+.band { left:0; top:500px; width:1080px; height:900px; object-fit:cover; border-top:3px solid var(--line); border-bottom:3px solid var(--line); }
+.hook { left:60px; right:60px; top:250px; text-align:center; font-size:92px; font-weight:800; line-height:1.05; letter-spacing:-0.02em; }
+.sub { left:0; right:0; top:1440px; text-align:center; font-size:56px; font-weight:700; color:var(--accent); }
+.ask { left:0; right:0; top:1460px; margin:0 auto; width:640px; text-align:center; background:var(--accent); color:#fff; font-size:48px; font-weight:800; padding:20px 0; border-radius:999px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.48" data-width="1080" data-height="1920">
+<video class="clip band" id="v-a1" src="assets/a1.mp4" muted playsinline data-start="0.0" data-duration="3.48" data-track-index="1"></video>
+<div class="clip hook" id="h-a1" data-start="0.0" data-duration="3.48" data-track-index="2">A free cartoon maker.</div>
+<audio id="a-a1" src="assets/a1.wav" data-start="0.10" data-duration="2.98" data-volume="1" data-track-index="4"></audio>
+<video class="clip band" id="v-a2" src="assets/a2.mp4" muted playsinline data-start="3.48" data-duration="3.4" data-track-index="1"></video>
+<div class="clip hook" id="h-a2" data-start="3.48" data-duration="3.4" data-track-index="2">Pick a star.</div>
+<audio id="a-a2" src="assets/a2.wav" data-start="3.58" data-duration="1.65" data-volume="1" data-track-index="4"></audio>
+<video class="clip band" id="v-a3" src="assets/a3.mp4" muted playsinline data-start="6.88" data-duration="3.4" data-track-index="1"></video>
+<div class="clip hook" id="h-a3" data-start="6.88" data-duration="3.4" data-track-index="2">Add a dance.</div>
+<audio id="a-a3" src="assets/a3.wav" data-start="6.98" data-duration="1.68" data-volume="1" data-track-index="4"></audio>
+<video class="clip band" id="v-a4" src="assets/a4.mp4" muted playsinline data-start="10.28" data-duration="3.4" data-track-index="1"></video>
+<div class="clip hook" id="h-a4" data-start="10.28" data-duration="3.4" data-track-index="2">Type a line.</div>
+<audio id="a-a4" src="assets/a4.wav" data-start="10.38" data-duration="1.70" data-volume="1" data-track-index="4"></audio>
+<video class="clip band" id="v-a5" src="assets/a5.mp4" muted playsinline data-start="13.68" data-duration="3.2" data-track-index="1"></video>
+<div class="clip hook" id="h-a5" data-start="13.68" data-duration="3.2" data-track-index="2">Hit record.</div>
+<audio id="a-a5" src="assets/a5.wav" data-start="13.78" data-duration="1.65" data-volume="1" data-track-index="4"></audio>
+<video class="clip band" id="v-a6" src="assets/a6.mp4" muted playsinline data-start="16.88" data-duration="4.6" data-track-index="1"></video>
+<div class="clip hook" id="h-a6" data-start="16.88" data-duration="4.6" data-track-index="2">Who stars in your first show?</div>
+<audio id="a-a6" src="assets/a6.wav" data-start="16.98" data-duration="3.02" data-volume="1" data-track-index="4"></audio>
+<div class="clip sub" id="sub1" data-start="0.3" data-duration="3.18" data-track-index="3">In your browser.</div>
+<div class="clip ask" id="ask" data-start="18.28" data-duration="3.20" data-track-index="3">Three words, below</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.from('#h-a1',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},0.0);
+tl.from('#h-a2',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},3.48);
+tl.from('#h-a3',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},6.88);
+tl.from('#h-a4',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},10.28);
+tl.from('#h-a5',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},13.68);
+tl.from('#h-a6',{y:-24,opacity:0,duration:0.22,ease:'back.out(2)'},16.88);
+tl.from('#ask',{scale:0.8,opacity:0,duration:0.3,ease:'back.out(2)'},18.28);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

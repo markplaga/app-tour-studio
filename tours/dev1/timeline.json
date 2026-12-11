@@ -1,0 +1,472 @@
+{
+ "total": 167.8,
+ "scenes": [
+  {
+   "id": "s01",
+   "dur": 18.65,
+   "start": 0.0
+  },
+  {
+   "id": "s02",
+   "dur": 12.0,
+   "start": 18.65
+  },
+  {
+   "id": "s03",
+   "dur": 17.5,
+   "start": 30.65
+  },
+  {
+   "id": "s04",
+   "dur": 16.27,
+   "start": 48.15
+  },
+  {
+   "id": "s05",
+   "dur": 15.7,
+   "start": 64.42
+  },
+  {
+   "id": "s06",
+   "dur": 8.02,
+   "start": 80.12
+  },
+  {
+   "id": "s07",
+   "dur": 21.78,
+   "start": 88.14
+  },
+  {
+   "id": "s08",
+   "dur": 22.48,
+   "start": 109.92
+  },
+  {
+   "id": "s09",
+   "dur": 6.25,
+   "start": 132.4
+  },
+  {
+   "id": "s10",
+   "dur": 8.65,
+   "start": 138.65
+  },
+  {
+   "id": "s11",
+   "dur": 20.5,
+   "start": 147.3
+  }
+ ],
+ "captions": [
+  [
+   0.3,
+   1.78,
+   "This cat took a bow, waved"
+  ],
+  [
+   2.08,
+   1.62,
+   "and danced, and the whole show"
+  ],
+  [
+   3.7,
+   1.91,
+   "took about two minutes to build"
+  ],
+  [
+   5.61,
+   2.23,
+   "In a web page. For free."
+  ],
+  [
+   7.84,
+   2.01,
+   "This is Animation Studio, and we're"
+  ],
+  [
+   9.85,
+   2.58,
+   "making this curtain call from scratch"
+  ],
+  [
+   12.43,
+   1.95,
+   "Stick around, because near the end"
+  ],
+  [
+   14.38,
+   0.96,
+   "there's a trick:"
+  ],
+  [
+   15.34,
+   1.34,
+   "teaching the cat a move that"
+  ],
+  [
+   16.68,
+   1.67,
+   "isn't on the list."
+  ],
+  [
+   18.98,
+   1.32,
+   "Mark made it because he wanted"
+  ],
+  [
+   20.3,
+   2.63,
+   "to create cute, engaging animations"
+  ],
+  [
+   22.93,
+   2.55,
+   "with a low-tech look. He calls it one of his"
+  ],
+  [
+   25.48,
+   2.22,
+   "favorite toys, and he's still amazed"
+  ],
+  [
+   27.7,
+   2.65,
+   "how much fits in one little page."
+  ],
+  [
+   30.95,
+   1.82,
+   "Step one: pick your star."
+  ],
+  [
+   32.77,
+   1.73,
+   "There are seven characters, from a"
+  ],
+  [
+   34.5,
+   2.32,
+   "six-joint plush bear to a thirteen-joint"
+  ],
+  [
+   36.82,
+   1.24,
+   "wooden puppet."
+  ],
+  [
+   38.06,
+   2.04,
+   "Whatever motion is playing follows you"
+  ],
+  [
+   40.1,
+   1.77,
+   "from one to the next, refitted"
+  ],
+  [
+   41.87,
+   1.67,
+   "to the new skeleton."
+  ],
+  [
+   43.54,
+   2.23,
+   "Same wave, brand new body."
+  ],
+  [
+   45.77,
+   2.08,
+   "We'll take the upright cat."
+  ],
+  [
+   48.48,
+   1.07,
+   "Now a stage."
+  ],
+  [
+   49.55,
+   2.5,
+   "Meadow, theatre, night or studio."
+  ],
+  [
+   52.05,
+   1.68,
+   "The cat gets the theatre."
+  ],
+  [
+   53.73,
+   1.83,
+   "See these format buttons?"
+  ],
+  [
+   55.56,
+   1.81,
+   "iPhone and square mean the same"
+  ],
+  [
+   57.37,
+   1.99,
+   "show fits a Reel, a Short"
+  ],
+  [
+   59.36,
+   2.64,
+   "or a feed post. You can even import your own"
+  ],
+  [
+   62.0,
+   2.12,
+   "picture as the background."
+  ],
+  [
+   64.75,
+   2.84,
+   "Now the show. On the Timeline, add Bow, then"
+  ],
+  [
+   67.59,
+   2.32,
+   "Wave hello, then Little dance."
+  ],
+  [
+   69.91,
+   2.72,
+   "Each one lands on the cat's track, in order."
+  ],
+  [
+   72.63,
+   1.47,
+   "Add a speech bubble, type your"
+  ],
+  [
+   74.1,
+   1.53,
+   "line, and the bubble follows the"
+  ],
+  [
+   75.63,
+   1.63,
+   "cat around the stage."
+  ],
+  [
+   77.26,
+   2.56,
+   "Press play. That's a show."
+  ],
+  [
+   80.4,
+   1.96,
+   "While that plays, a question:"
+  ],
+  [
+   82.36,
+   1.66,
+   "if you could animate anything, who"
+  ],
+  [
+   84.02,
+   1.61,
+   "stars in your first show?"
+  ],
+  [
+   85.63,
+   2.21,
+   "Three words in the comments."
+  ],
+  [
+   88.44,
+   1.18,
+   "Speed round."
+  ],
+  [
+   89.62,
+   2.67,
+   "Faster, slower, bigger, smaller, mirror"
+  ],
+  [
+   92.29,
+   1.85,
+   "and undo for when you regret it."
+  ],
+  [
+   94.14,
+   1.44,
+   "Drop in a sound file; the"
+  ],
+  [
+   95.58,
+   1.77,
+   "channels play together, so music and"
+  ],
+  [
+   97.35,
+   1.82,
+   "effects can overlap."
+  ],
+  [
+   99.17,
+   2.54,
+   "Move pieces and joints in the Rig view."
+  ],
+  [
+   101.71,
+   1.63,
+   "Link side views, and a step"
+  ],
+  [
+   103.34,
+   1.95,
+   "can spin the character around."
+  ],
+  [
+   105.29,
+   2.31,
+   "Save it all in one profile file."
+  ],
+  [
+   107.6,
+   2.02,
+   "Then go full screen."
+  ],
+  [
+   110.27,
+   0.96,
+   "Now the trick."
+  ],
+  [
+   111.23,
+   1.57,
+   "Everything so far came from the"
+  ],
+  [
+   112.8,
+   2.4,
+   "built-in list, but you can make your own."
+  ],
+  [
+   115.2,
+   1.39,
+   "Stand the cat in a pose"
+  ],
+  [
+   116.59,
+   1.55,
+   "with the sliders or by dragging"
+  ],
+  [
+   118.14,
+   2.6,
+   "limbs, and add it as a key pose."
+  ],
+  [
+   120.74,
+   2.34,
+   "Change the stance, add another."
+  ],
+  [
+   123.08,
+   2.27,
+   "The app fills in the movement between them."
+  ],
+  [
+   125.35,
+   1.33,
+   "Save it as an action, and"
+  ],
+  [
+   126.68,
+   2.72,
+   "it joins the list, ready for the timeline."
+  ],
+  [
+   129.4,
+   2.7,
+   "Jazz hands, finally official."
+  ],
+  [
+   132.68,
+   0.96,
+   "If this is your kind of"
+  ],
+  [
+   133.64,
+   2.59,
+   "toy, subscribe to Mark's Workshop."
+  ],
+  [
+   136.23,
+   1.97,
+   "There's more where this came from"
+  ],
+  [
+   138.98,
+   2.51,
+   "Last step: press Record what is playing, and"
+  ],
+  [
+   141.49,
+   1.22,
+   "the app hands you a video"
+  ],
+  [
+   142.71,
+   1.9,
+   "file, ready to post."
+  ],
+  [
+   144.61,
+   2.39,
+   "Sound channels come along too."
+  ],
+  [
+   147.63,
+   1.32,
+   "One honest note:"
+  ],
+  [
+   148.95,
+   1.8,
+   "the Director and picture-rigging features"
+  ],
+  [
+   150.75,
+   1.56,
+   "need Claude, so they sit out"
+  ],
+  [
+   152.31,
+   1.4,
+   "on the public site."
+  ],
+  [
+   153.71,
+   2.02,
+   "Everything else works anywhere."
+  ],
+  [
+   155.73,
+   1.47,
+   "Now go make a little show"
+  ],
+  [
+   157.2,
+   1.39,
+   "and show Mark with the Show"
+  ],
+  [
+   158.59,
+   1.66,
+   "and tell link below."
+  ],
+  [
+   160.25,
+   1.77,
+   "Got an idea for a change"
+  ],
+  [
+   162.02,
+   2.33,
+   "The Suggest button's in the app"
+  ]
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "name": "c04-stage",
+ "url": "http://localhost:8765/index.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "zoom": 1.5,
+ "lead_in_ms": 500,
+ "tail_ms": 600,
+ "events": [
+  {
+   "type": "eval",
+   "js": "\n(() => {\n const sleep = ms => new Promise(r => setTimeout(r, ms));\n const $$ = (s, r=document) => [...r.querySelectorAll(s)];\n const H = window.H = {sleep};\n H.tab = n => $$('#tabs button').find(b => b.textContent.trim() === n).click();\n H.pbtn = t => $$('#panel button').find(b => b.textContent.trim() === t);\n H.click = async t => { const b = H.pbtn(t); if (!b) throw new Error('no button ' + t); b.click(); await sleep(160); };\n H.cast = async n => { H.tab('Cast'); await sleep(150); $$('#panel .cast button').find(b => b.querySelector('span').textContent === n).click(); await sleep(250); };\n H.scene = async n => { H.tab('Scene'); await sleep(150); await H.click(n); };\n H.addrow = async n => { H.tab('Timeline'); await sleep(150); const r = $$('#panel .arow').find(a => a.querySelector('.grow').textContent.trim() === n); $$('button', r).find(b => b.textContent.trim() === 'Add to timeline').click(); await sleep(220); };\n H.setv = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); };\n H.bubble = async (text, frac) => { H.tab('Timeline'); await sleep(150); const s = document.getElementById('scrub'); s.value = frac * 1000; s.dispatchEvent(new Event('input', {bubbles:true})); await sleep(200); await H.click('Add speech bubble'); const t = document.getElementById('bubText'); t.value = text; t.dispatchEvent(new Event('input', {bubbles:true})); await sleep(250); };\n H.jazz = async () => {\n   H.tab('Poses'); await sleep(200);\n   H.setv('sl_arm_l_up', -60); H.setv('sl_arm_r_up', 60); await sleep(200); await H.click('Add first key pose');\n   H.setv('sl_arm_l_up', -150); H.setv('sl_arm_r_up', 150); await sleep(200); await H.click('Add key pose');\n   H.setv('sl_arm_l_up', 0); H.setv('sl_arm_r_up', 0); await sleep(200); await H.click('Add key pose');\n   H.setv('kfName', 'Jazz hands'); await sleep(150);\n   await H.click('Save as action');\n };\n H.base = async () => { await H.cast('Upright cat'); await H.scene('Theatre'); };\n H.three = async () => { await H.addrow('Bow'); await H.addrow('Wave hello'); await H.addrow('Little dance'); };\n H.full = async () => { await H.base(); await H.three(); await H.bubble('Thank you, thank you!', 0.23); await H.jazz(); await H.addrow('Jazz hands'); H.tab('Timeline'); await sleep(200); };\n})();\n",
+   "settle_ms": 100
+  },
+  {
+   "type": "eval",
+   "js": "H.cast('Upright cat')",
+   "settle_ms": 400
+  },
+  {
+   "type": "mark",
+   "name": "go",
+   "kind": "crop",
+   "hold_ms": 60
+  },
+  {
+   "type": "click",
+   "selector": "#tabs button:text-is(\"Scene\")",
+   "move_ms": 500
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"Meadow\")",
+   "settle_ms": 900
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"Night\")",
+   "settle_ms": 900
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"Studio\")",
+   "settle_ms": 900
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"Theatre\")",
+   "settle_ms": 1000
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"iPhone\")",
+   "settle_ms": 500
+  },
+  {
+   "type": "label",
+   "text": "Fits a Reel or a feed post",
+   "hold_ms": 2800
+  },
+  {
+   "type": "wait",
+   "ms": 700
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"Square\")",
+   "settle_ms": 1300
+  },
+  {
+   "type": "click",
+   "selector": "#panel button:text-is(\"16:9\")",
+   "settle_ms": 900
+  },
+  {
+   "type": "hover",
+   "selector": "#panel >> text=Import a picture as the background",
+   "ms": 1500
+  },
+  {
+   "type": "mark",
+   "name": "stop",
+   "kind": "crop",
+   "hold_ms": 60
+  }
+ ]
+}

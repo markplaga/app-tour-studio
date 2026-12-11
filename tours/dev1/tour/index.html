@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="lib/gsap.min.js"></script>
+<style>
+:root { --paper:#f7f4ee; --ink:#1f1d1a; --muted:#6b665d; --line:#d9d3c7; --accent:#b8452a; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); font-family:Inter, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; }
+.clip { position:absolute; }
+.scene { inset:0; overflow:hidden; }
+.zw { position:absolute; inset:0; will-change:transform; }
+.full { position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; }
+.cap { left:0; right:0; bottom:58px; text-align:center; z-index:20; }
+.cap span { display:inline-block; background:var(--ink); color:#fff; font-size:46px; font-weight:600; line-height:1.25; padding:10px 26px; border-radius:14px; max-width:1500px; }
+.label { left:96px; bottom:200px; z-index:15; background:var(--accent); color:#fff; font-size:44px; font-weight:700; letter-spacing:0.02em; padding:14px 26px; border-radius:12px; }
+.badge { right:96px; top:72px; z-index:15; background:var(--ink); color:#fff; font-size:30px; font-weight:700; letter-spacing:0.12em; padding:12px 22px; border-radius:10px; }
+.card { background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; z-index:10; }
+.panel { background:var(--paper); border:2px solid var(--line); border-radius:28px; padding:56px 80px; text-align:center; }
+.kicker { color:var(--accent); font-size:30px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:18px; }
+.big { font-size:76px; font-weight:700; line-height:1.12; letter-spacing:-0.02em; }
+.sub { margin-top:22px; color:var(--muted); font-size:34px; }
+.btn { display:inline-block; margin-top:36px; background:var(--accent); color:#fff; font-size:44px; font-weight:700; padding:18px 48px; border-radius:999px; }
+.endcard { background:var(--paper); z-index:12; }
+.endcard .brand { position:absolute; left:96px; top:80px; font-size:40px; font-weight:700; }
+.endcard .next { position:absolute; left:96px; top:200px; }
+.endcard .big { font-size:64px; }
+.slots { position:absolute; left:96px; right:96px; bottom:170px; display:flex; gap:80px; }
+.slot { width:680px; height:383px; border:3px dashed var(--line); border-radius:20px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:30px; }
+.slot.round { width:300px; height:300px; border-radius:50%; align-self:center; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="167.8" data-width="1920" data-height="1080">
+<div class="zw" id="zw-s01-0"><video class="clip full" id="vd-s01-0" src="assets/clips/s01a.mp4" muted playsinline data-start="0.0" data-duration="12.6" data-track-index="1"></video></div>
+<div class="zw" id="zw-s01-1"><video class="clip full" id="vd-s01-1" src="assets/clips/s01b.mp4" muted playsinline data-start="12.6" data-duration="6.05" data-track-index="1"></video></div>
+<div class="clip label" id="lb-s01" data-start="1.00" data-duration="2.6" data-track-index="3">Free. In a browser.</div>
+<audio src="assets/vo/s01.wav" data-start="0.15" data-duration="18.10" data-volume="1" id="vo-s01" data-track-index="5"></audio>
+<div class="zw" id="zw-s02-0"><video class="clip full" id="vd-s02-0" src="assets/clips/s02.mp4" muted playsinline data-start="18.65" data-duration="12.0" data-track-index="1"></video></div>
+<audio src="assets/vo/s02.wav" data-start="18.80" data-duration="11.45" data-volume="1" id="vo-s02" data-track-index="5"></audio>
+<div class="zw" id="zw-s03-0"><video class="clip full" id="vd-s03-0" src="assets/clips/s03.mp4" muted playsinline data-start="30.65" data-duration="17.5" data-track-index="1"></video></div>
+<div class="clip label" id="lb-s03-0-0" data-start="33.62" data-duration="1.76" data-track-index="3">Same motion, new skeleton</div>
+<audio src="assets/vo/s03.wav" data-start="30.80" data-duration="16.95" data-volume="1" id="vo-s03" data-track-index="5"></audio>
+<div class="zw" id="zw-s04-0"><video class="clip full" id="vd-s04-0" src="assets/clips/s04.mp4" muted playsinline data-start="48.15" data-duration="16.27" data-track-index="1"></video></div>
+<div class="clip label" id="lb-s04-0-0" data-start="57.66" data-duration="2.60" data-track-index="3">Fits a Reel or a feed post</div>
+<audio src="assets/vo/s04.wav" data-start="48.30" data-duration="15.72" data-volume="1" id="vo-s04" data-track-index="5"></audio>
+<div class="zw" id="zw-s05-0"><video class="clip full" id="vd-s05-0" src="assets/clips/s05a.mp4" muted playsinline data-start="64.42" data-duration="10.2" data-track-index="1"></video></div>
+<div class="zw" id="zw-s05-1"><video class="clip full" id="vd-s05-1" src="assets/clips/s05b.mp4" muted playsinline data-start="74.62" data-duration="5.5" data-track-index="1"></video></div>
+<audio src="assets/vo/s05.wav" data-start="64.57" data-duration="15.15" data-volume="1" id="vo-s05" data-track-index="5"></audio>
+<div class="clip scene card" id="cd-s06" data-start="80.12" data-duration="8.02" data-track-index="2" style="background-image:url(assets/stills/s06.png)">
+  <div class="panel" id="cp-s06"><div class="kicker">Comment below</div><div class="big">Who stars in<br>YOUR first show?</div><div class="sub">Three words. Mark's answer is pinned.</div></div>
+</div>
+<audio src="assets/vo/s06.wav" data-start="80.27" data-duration="7.47" data-volume="1" id="vo-s06" data-track-index="5"></audio>
+<div class="zw" id="zw-s07-0"><video class="clip full" id="vd-s07-0" src="assets/clips/s07.mp4" muted playsinline data-start="88.14" data-duration="21.78" data-track-index="1"></video></div>
+<div class="clip label" id="lb-s07-0-0" data-start="89.32" data-duration="1.10" data-track-index="3">Quick changes</div>
+<div class="clip label" id="lb-s07-0-1" data-start="99.14" data-duration="1.10" data-track-index="3">Sound channels</div>
+<div class="clip label" id="lb-s07-0-2" data-start="102.82" data-duration="1.70" data-track-index="3">Move pieces and joints</div>
+<div class="clip label" id="lb-s07-0-3" data-start="105.41" data-duration="1.40" data-track-index="3">Link side views</div>
+<div class="clip label" id="lb-s07-0-4" data-start="107.41" data-duration="1.40" data-track-index="3">One profile file</div>
+<div class="clip badge" id="bd-s07" data-start="88.14" data-duration="21.78" data-track-index="3">SPEED ROUND</div>
+<audio src="assets/vo/s07.wav" data-start="88.29" data-duration="21.23" data-volume="1" id="vo-s07" data-track-index="5"></audio>
+<div class="zw" id="zw-s08-0"><video class="clip full" id="vd-s08-0" src="assets/clips/s08a.mp4" muted playsinline data-start="109.92" data-duration="16.48" data-track-index="1"></video></div>
+<div class="clip label" id="lb-s08-0-0" data-start="109.94" data-duration="1.70" data-track-index="3">Make your own move</div>
+<div class="zw" id="zw-s08-1"><video class="clip full" id="vd-s08-1" src="assets/clips/s08b.mp4" muted playsinline data-start="126.4" data-duration="6.0" data-track-index="1"></video></div>
+<audio src="assets/vo/s08.wav" data-start="110.07" data-duration="21.93" data-volume="1" id="vo-s08" data-track-index="5"></audio>
+<div class="clip scene card" id="cd-s09" data-start="132.4" data-duration="6.25" data-track-index="2" style="background-image:url(assets/stills/s09.png)">
+  <div class="panel" id="cp-s09"><div class="big">More little tools like this,<br>from Mark's Workshop.</div><div class="btn" id="sb-s09">Subscribe</div></div>
+</div>
+<audio src="assets/vo/s09.wav" data-start="132.55" data-duration="5.70" data-volume="1" id="vo-s09" data-track-index="5"></audio>
+<div class="zw" id="zw-s10-0"><video class="clip full" id="vd-s10-0" src="assets/clips/s10.mp4" muted playsinline data-start="138.65" data-duration="8.65" data-track-index="1"></video></div>
+<audio src="assets/vo/s10.wav" data-start="138.80" data-duration="8.10" data-volume="1" id="vo-s10" data-track-index="5"></audio>
+<div class="zw" id="zw-s11-0"><video class="clip full" id="vd-s11-0" src="assets/clips/s11.mp4" muted playsinline data-start="147.3" data-duration="6.5" data-track-index="1"></video></div>
+<div class="clip scene endcard" id="cd-s11" data-start="153.8" data-duration="14.0" data-track-index="2">
+  <div class="brand">Mark's Workshop</div>
+  <div class="next" id="nx-s11"><div class="kicker">Your turn</div><div class="big">Make a little show,<br>then show Mark.</div><div class="sub">Show and tell and Suggest a change links are below.</div></div>
+  <div class="slots"><div class="slot">Watch next</div><div class="slot round">Subscribe</div></div>
+</div>
+<audio src="assets/vo/s11.wav" data-start="147.45" data-duration="16.95" data-volume="1" id="vo-s11" data-track-index="5"></audio>
+<div class="clip cap" id="cap-0" data-start="0.3" data-duration="1.78" data-track-index="6"><span>This cat took a bow, waved</span></div>
+<div class="clip cap" id="cap-1" data-start="2.08" data-duration="1.62" data-track-index="6"><span>and danced, and the whole show</span></div>
+<div class="clip cap" id="cap-2" data-start="3.7" data-duration="1.91" data-track-index="6"><span>took about two minutes to build</span></div>
+<div class="clip cap" id="cap-3" data-start="5.61" data-duration="2.23" data-track-index="6"><span>In a web page. For free.</span></div>
+<div class="clip cap" id="cap-4" data-start="7.84" data-duration="2.01" data-track-index="6"><span>This is Animation Studio, and we&#x27;re</span></div>
+<div class="clip cap" id="cap-5" data-start="9.85" data-duration="2.58" data-track-index="6"><span>making this curtain call from scratch</span></div>
+<div class="clip cap" id="cap-6" data-start="12.43" data-duration="1.95" data-track-index="6"><span>Stick around, because near the end</span></div>
+<div class="clip cap" id="cap-7" data-start="14.38" data-duration="0.96" data-track-index="6"><span>there&#x27;s a trick:</span></div>
+<div class="clip cap" id="cap-8" data-start="15.34" data-duration="1.34" data-track-index="6"><span>teaching the cat a move that</span></div>
+<div class="clip cap" id="cap-9" data-start="16.68" data-duration="1.67" data-track-index="6"><span>isn&#x27;t on the list.</span></div>
+<div class="clip cap" id="cap-10" data-start="18.98" data-duration="1.32" data-track-index="6"><span>Mark made it because he wanted</span></div>
+<div class="clip cap" id="cap-11" data-start="20.3" data-duration="2.63" data-track-index="6"><span>to create cute, engaging animations</span></div>
+<div class="clip cap" id="cap-12" data-start="22.93" data-duration="2.55" data-track-index="6"><span>with a low-tech look. He calls it one of his</span></div>
+<div class="clip cap" id="cap-13" data-start="25.48" data-duration="2.22" data-track-index="6"><span>favorite toys, and he&#x27;s still amazed</span></div>
+<div class="clip cap" id="cap-14" data-start="27.7" data-duration="2.65" data-track-index="6"><span>how much fits in one little page.</span></div>
+<div class="clip cap" id="cap-15" data-start="30.95" data-duration="1.82" data-track-index="6"><span>Step one: pick your star.</span></div>
+<div class="clip cap" id="cap-16" data-start="32.77" data-duration="1.73" data-track-index="6"><span>There are seven characters, from a</span></div>
+<div class="clip cap" id="cap-17" data-start="34.5" data-duration="2.32" data-track-index="6"><span>six-joint plush bear to a thirteen-joint</span></div>
+<div class="clip cap" id="cap-18" data-start="36.82" data-duration="1.24" data-track-index="6"><span>wooden puppet.</span></div>
+<div class="clip cap" id="cap-19" data-start="38.06" data-duration="2.04" data-track-index="6"><span>Whatever motion is playing follows you</span></div>
+<div class="clip cap" id="cap-20" data-start="40.1" data-duration="1.77" data-track-index="6"><span>from one to the next, refitted</span></div>
+<div class="clip cap" id="cap-21" data-start="41.87" data-duration="1.67" data-track-index="6"><span>to the new skeleton.</span></div>
+<div class="clip cap" id="cap-22" data-start="43.54" data-duration="2.23" data-track-index="6"><span>Same wave, brand new body.</span></div>
+<div class="clip cap" id="cap-23" data-start="45.77" data-duration="2.08" data-track-index="6"><span>We&#x27;ll take the upright cat.</span></div>
+<div class="clip cap" id="cap-24" data-start="48.48" data-duration="1.07" data-track-index="6"><span>Now a stage.</span></div>
+<div class="clip cap" id="cap-25" data-start="49.55" data-duration="2.5" data-track-index="6"><span>Meadow, theatre, night or studio.</span></div>
+<div class="clip cap" id="cap-26" data-start="52.05" data-duration="1.68" data-track-index="6"><span>The cat gets the theatre.</span></div>
+<div class="clip cap" id="cap-27" data-start="53.73" data-duration="1.83" data-track-index="6"><span>See these format buttons?</span></div>
+<div class="clip cap" id="cap-28" data-start="55.56" data-duration="1.81" data-track-index="6"><span>iPhone and square mean the same</span></div>
+<div class="clip cap" id="cap-29" data-start="57.37" data-duration="1.99" data-track-index="6"><span>show fits a Reel, a Short</span></div>
+<div class="clip cap" id="cap-30" data-start="59.36" data-duration="2.64" data-track-index="6"><span>or a feed post. You can even import your own</span></div>
+<div class="clip cap" id="cap-31" data-start="62.0" data-duration="2.12" data-track-index="6"><span>picture as the background.</span></div>
+<div class="clip cap" id="cap-32" data-start="64.75" data-duration="2.84" data-track-index="6"><span>Now the show. On the Timeline, add Bow, then</span></div>
+<div class="clip cap" id="cap-33" data-start="67.59" data-duration="2.32" data-track-index="6"><span>Wave hello, then Little dance.</span></div>
+<div class="clip cap" id="cap-34" data-start="69.91" data-duration="2.72" data-track-index="6"><span>Each one lands on the cat&#x27;s track, in order.</span></div>
+<div class="clip cap" id="cap-35" data-start="72.63" data-duration="1.47" data-track-index="6"><span>Add a speech bubble, type your</span></div>
+<div class="clip cap" id="cap-36" data-start="74.1" data-duration="1.53" data-track-index="6"><span>line, and the bubble follows the</span></div>
+<div class="clip cap" id="cap-37" data-start="75.63" data-duration="1.63" data-track-index="6"><span>cat around the stage.</span></div>
+<div class="clip cap" id="cap-38" data-start="77.26" data-duration="2.56" data-track-index="6"><span>Press play. That&#x27;s a show.</span></div>
+<div class="clip cap" id="cap-39" data-start="80.4" data-duration="1.96" data-track-index="6"><span>While that plays, a question:</span></div>
+<div class="clip cap" id="cap-40" data-start="82.36" data-duration="1.66" data-track-index="6"><span>if you could animate anything, who</span></div>
+<div class="clip cap" id="cap-41" data-start="84.02" data-duration="1.61" data-track-index="6"><span>stars in your first show?</span></div>
+<div class="clip cap" id="cap-42" data-start="85.63" data-duration="2.21" data-track-index="6"><span>Three words in the comments.</span></div>
+<div class="clip cap" id="cap-43" data-start="88.44" data-duration="1.18" data-track-index="6"><span>Speed round.</span></div>
+<div class="clip cap" id="cap-44" data-start="89.62" data-duration="2.67" data-track-index="6"><span>Faster, slower, bigger, smaller, mirror</span></div>
+<div class="clip cap" id="cap-45" data-start="92.29" data-duration="1.85" data-track-index="6"><span>and undo for when you regret it.</span></div>
+<div class="clip cap" id="cap-46" data-start="94.14" data-duration="1.44" data-track-index="6"><span>Drop in a sound file; the</span></div>
+<div class="clip cap" id="cap-47" data-start="95.58" data-duration="1.77" data-track-index="6"><span>channels play together, so music and</span></div>
+<div class="clip cap" id="cap-48" data-start="97.35" data-duration="1.82" data-track-index="6"><span>effects can overlap.</span></div>
+<div class="clip cap" id="cap-49" data-start="99.17" data-duration="2.54" data-track-index="6"><span>Move pieces and joints in the Rig view.</span></div>
+<div class="clip cap" id="cap-50" data-start="101.71" data-duration="1.63" data-track-index="6"><span>Link side views, and a step</span></div>
+<div class="clip cap" id="cap-51" data-start="103.34" data-duration="1.95" data-track-index="6"><span>can spin the character around.</span></div>
+<div class="clip cap" id="cap-52" data-start="105.29" data-duration="2.31" data-track-index="6"><span>Save it all in one profile file.</span></div>
+<div class="clip cap" id="cap-53" data-start="107.6" data-duration="2.02" data-track-index="6"><span>Then go full screen.</span></div>
+<div class="clip cap" id="cap-54" data-start="110.27" data-duration="0.96" data-track-index="6"><span>Now the trick.</span></div>
+<div class="clip cap" id="cap-55" data-start="111.23" data-duration="1.57" data-track-index="6"><span>Everything so far came from the</span></div>
+<div class="clip cap" id="cap-56" data-start="112.8" data-duration="2.4" data-track-index="6"><span>built-in list, but you can make your own.</span></div>
+<div class="clip cap" id="cap-57" data-start="115.2" data-duration="1.39" data-track-index="6"><span>Stand the cat in a pose</span></div>
+<div class="clip cap" id="cap-58" data-start="116.59" data-duration="1.55" data-track-index="6"><span>with the sliders or by dragging</span></div>
+<div class="clip cap" id="cap-59" data-start="118.14" data-duration="2.6" data-track-index="6"><span>limbs, and add it as a key pose.</span></div>
+<div class="clip cap" id="cap-60" data-start="120.74" data-duration="2.34" data-track-index="6"><span>Change the stance, add another.</span></div>
+<div class="clip cap" id="cap-61" data-start="123.08" data-duration="2.27" data-track-index="6"><span>The app fills in the movement between them.</span></div>
+<div class="clip cap" id="cap-62" data-start="125.35" data-duration="1.33" data-track-index="6"><span>Save it as an action, and</span></div>
+<div class="clip cap" id="cap-63" data-start="126.68" data-duration="2.72" data-track-index="6"><span>it joins the list, ready for the timeline.</span></div>
+<div class="clip cap" id="cap-64" data-start="129.4" data-duration="2.7" data-track-index="6"><span>Jazz hands, finally official.</span></div>
+<div class="clip cap" id="cap-65" data-start="132.68" data-duration="0.96" data-track-index="6"><span>If this is your kind of</span></div>
+<div class="clip cap" id="cap-66" data-start="133.64" data-duration="2.59" data-track-index="6"><span>toy, subscribe to Mark&#x27;s Workshop.</span></div>
+<div class="clip cap" id="cap-67" data-start="136.23" data-duration="1.97" data-track-index="6"><span>There&#x27;s more where this came from</span></div>
+<div class="clip cap" id="cap-68" data-start="138.98" data-duration="2.51" data-track-index="6"><span>Last step: press Record what is playing, and</span></div>
+<div class="clip cap" id="cap-69" data-start="141.49" data-duration="1.22" data-track-index="6"><span>the app hands you a video</span></div>
+<div class="clip cap" id="cap-70" data-start="142.71" data-duration="1.9" data-track-index="6"><span>file, ready to post.</span></div>
+<div class="clip cap" id="cap-71" data-start="144.61" data-duration="2.39" data-track-index="6"><span>Sound channels come along too.</span></div>
+<div class="clip cap" id="cap-72" data-start="147.63" data-duration="1.32" data-track-index="6"><span>One honest note:</span></div>
+<div class="clip cap" id="cap-73" data-start="148.95" data-duration="1.8" data-track-index="6"><span>the Director and picture-rigging features</span></div>
+<div class="clip cap" id="cap-74" data-start="150.75" data-duration="1.56" data-track-index="6"><span>need Claude, so they sit out</span></div>
+<div class="clip cap" id="cap-75" data-start="152.31" data-duration="1.4" data-track-index="6"><span>on the public site.</span></div>
+<div class="clip cap" id="cap-76" data-start="153.71" data-duration="2.02" data-track-index="6"><span>Everything else works anywhere.</span></div>
+<div class="clip cap" id="cap-77" data-start="155.73" data-duration="1.47" data-track-index="6"><span>Now go make a little show</span></div>
+<div class="clip cap" id="cap-78" data-start="157.2" data-duration="1.39" data-track-index="6"><span>and show Mark with the Show</span></div>
+<div class="clip cap" id="cap-79" data-start="158.59" data-duration="1.66" data-track-index="6"><span>and tell link below.</span></div>
+<div class="clip cap" id="cap-80" data-start="160.25" data-duration="1.77" data-track-index="6"><span>Got an idea for a change</span></div>
+<div class="clip cap" id="cap-81" data-start="162.02" data-duration="2.33" data-track-index="6"><span>The Suggest button&#x27;s in the app</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.from('#lb-s01',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},1.00);
+tl.to('#zw-s02-0',{scale:1.35,transformOrigin:'645px 528px',duration:0.6,ease:'power2.inOut'},21.13);
+tl.to('#zw-s02-0',{scale:1,duration:0.6,ease:'power2.inOut'},23.75);
+tl.to('#zw-s02-0',{scale:1.43,transformOrigin:'1605px 1039px',duration:0.6,ease:'power2.inOut'},27.52);
+tl.to('#zw-s02-0',{scale:1,duration:0.6,ease:'power2.inOut'},29.74);
+tl.from('#lb-s03-0-0',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},33.62);
+tl.to('#zw-s03-0',{scale:1.90,transformOrigin:'1803px 558px',duration:0.6,ease:'power2.inOut'},43.92);
+tl.to('#zw-s03-0',{scale:1,duration:0.6,ease:'power2.inOut'},45.41);
+tl.from('#lb-s04-0-0',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},57.66);
+tl.to('#zw-s05-0',{scale:1.55,transformOrigin:'1606px 352px',duration:0.6,ease:'power2.inOut'},69.89);
+tl.to('#zw-s05-0',{scale:1,duration:0.6,ease:'power2.inOut'},71.09);
+tl.from('#cp-s06',{scale:0.85,opacity:0,duration:0.35,ease:'back.out(1.8)'},80.22);
+tl.from('#lb-s07-0-0',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},89.32);
+tl.from('#lb-s07-0-1',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},99.14);
+tl.from('#lb-s07-0-2',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},102.82);
+tl.from('#lb-s07-0-3',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},105.41);
+tl.from('#lb-s07-0-4',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},107.41);
+tl.from('#bd-s07',{x:40,opacity:0,duration:0.3},88.14);
+tl.from('#lb-s08-0-0',{y:30,opacity:0,duration:0.25,ease:'back.out(2)'},109.94);
+tl.from('#cp-s09',{y:40,opacity:0,duration:0.35,ease:'back.out(1.6)'},132.50);
+tl.to('#sb-s09',{scale:1.08,duration:0.25,yoyo:true,repeat:3,ease:'power1.inOut'},133.80);
+tl.to('#zw-s11-0',{scale:1.90,transformOrigin:'796px 29px',duration:0.6,ease:'power2.inOut'},148.40);
+tl.to('#zw-s11-0',{scale:1,duration:0.6,ease:'power2.inOut'},150.14);
+tl.from('#nx-s11',{y:30,opacity:0,duration:0.4},154.00);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
